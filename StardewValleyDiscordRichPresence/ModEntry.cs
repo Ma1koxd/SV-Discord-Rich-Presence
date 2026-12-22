@@ -8,5 +8,7 @@ public class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         Monitor.Log("Привет! Мод работает.", LogLevel.Info);
+        Monitor.Log("Discord Rich Presence", LogLevel.Info);
+        Monitor.Log("Mod loaded successfully!", LogLevel.Info);
     }
 }
