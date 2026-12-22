@@ -7,10 +7,14 @@ public class ModEntry : Mod
     // SMAPI вызывает Entry один раз при загрузке мода.
     public override void Entry(IModHelper helper)
     {
-        string modName = "Stardew Valley Discord Rich Presence";
-        string modVersion = "0.1.0";
+        // Получаем данные из манифеста, чтобы не дублировать их в коде.
+        string modName = ModManifest.Name;
+        string modVersion = ModManifest.Version.ToString();
+        string modAuthor = ModManifest.Author;
         
-        Monitor.Log(modName, LogLevel.Info);
-        Monitor.Log(modVersion, LogLevel.Info);
+        Monitor.Log($"Mod: {modName}", LogLevel.Info);
+        Monitor.Log($"Version: {modVersion}", LogLevel.Info);
+        Monitor.Log($"Author: {modAuthor}", LogLevel.Info);
+        Monitor.Log($"{modName} v{modVersion} by {modAuthor}", LogLevel.Info);
     }
 }
