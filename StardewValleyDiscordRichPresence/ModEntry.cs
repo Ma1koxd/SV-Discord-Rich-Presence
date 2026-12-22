@@ -1,4 +1,5 @@
 using StardewModdingAPI;
+using StardewModdingAPI.Events;
 
 namespace StardewValleyDiscordRichPresence;
 
@@ -8,6 +9,9 @@ public class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         LogModInfo(false);
+        helper.Events.GameLoop.GameLaunched += OnGameLaunched;
+        helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
+        helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
     }
 
     // Выводим все данные о моде в консоль.
@@ -36,4 +40,23 @@ public class ModEntry : Mod
     {
         return $"{name} v{version} by {author}";
     }
+    
+    // Функция с помощью, который мы объявляем о запуске игры
+    private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
+    {
+        Monitor.Log("Game launched!", LogLevel.Info);
+    }
+    
+    // Функция с помощью, который мы объявляем о загрузке сохранения
+    private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
+    {
+        Monitor.Log("Save loaded!", LogLevel.Info);
+    }
+    
+    // Функция с помощью, который мы объявляем о возвращении в главное меню
+    private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
+    {
+        Monitor.Log("Returned to main menu!", LogLevel.Info);
+    }
+    
 }
