@@ -11,10 +11,17 @@ public class ModEntry : Mod
         string modName = ModManifest.Name;
         string modVersion = ModManifest.Version.ToString();
         string modAuthor = ModManifest.Author;
-        
-        Monitor.Log($"Mod: {modName}", LogLevel.Info);
-        Monitor.Log($"Version: {modVersion}", LogLevel.Info);
-        Monitor.Log($"Author: {modAuthor}", LogLevel.Info);
-        Monitor.Log($"{modName} v{modVersion} by {modAuthor}", LogLevel.Info);
+        bool showDetails = true;
+
+        if (showDetails) 
+        {
+            Monitor.Log($"Mod: {modName}", LogLevel.Info);
+            Monitor.Log($"Version: {modVersion}", LogLevel.Info);
+            Monitor.Log($"Author: {modAuthor}", LogLevel.Info);
+        } 
+        else 
+        {
+            Monitor.Log($"{modName} v{modVersion} by {modAuthor}", LogLevel.Info);
+        }
     }
 }
