@@ -13,6 +13,7 @@ public class ModEntry : Mod
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
+        helper.Events.Player.Warped += OnWarped;
     }
     
     // Получаем всю информацию об игроке в сохранении
@@ -54,13 +55,13 @@ public class ModEntry : Mod
         return $"{name} v{version} by {author}";
     }
     
-    // Функция с помощью, который мы объявляем о запуске игры
+    // Функция, с помощью который мы объявляем о запуске игры
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
         Monitor.Log("Game launched!", LogLevel.Info);
     }
     
-    // Функция с помощью, который мы объявляем о загрузке сохранения
+    // Функция, с помощью который мы объявляем о загрузке сохранения
     private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
     {
         Monitor.Log("Save loaded!", LogLevel.Info);
@@ -68,10 +69,33 @@ public class ModEntry : Mod
         LogPlayerInfo();
     }
     
-    // Функция с помощью, который мы объявляем о возвращении в главное меню
+    // Функция, с помощью который мы объявляем о возвращении в главное меню
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
         Monitor.Log("Returned to main menu!", LogLevel.Info);
+    }
+
+    // Функция, с помощью которой мы объявляем о смене локации
+    private void OnWarped(object? sender, WarpedEventArgs e)
+    {
+        if (!e.IsLocalPlayer)
+        {
+            return;
+        }
+        
+        string playerName = e.Player.Name;
+        GameLocation oldLocation = e.OldLocation;
+        GameLocation newLocation = e.NewLocation;
+        
+        /*
+        // 1-ый вариант как выводить информацию о локации
+        Monitor.Log($"Player Name: {playerName}\n" +
+                    $"Old location: {oldLocation.Name}\n" +
+                    $"New location: {newLocation.Name}", LogLevel.Info); 
+        */
+        
+        // 2-ой вариант как выводить информацию о локации
+        Monitor.Log($"{playerName} moved from {oldLocation.Name} to {newLocation.Name}.", LogLevel.Info);
     }
     
 }
