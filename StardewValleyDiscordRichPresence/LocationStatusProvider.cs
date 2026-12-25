@@ -4,16 +4,17 @@
 // чтобы упростить их добавление и дальнейшую поддержку.
 internal static class LocationStatusProvider
 {
+    private static readonly Dictionary<string, string> LocationStatuses = new()
+    {
+        { "FarmHouse", "Отдыхает дома." },
+        { "Farm", "Занимается фермой." },
+        { "BusStop", "На автобусной остановке." },
+        { "Town", "Гуляет по городу." }
+    };
+    
     // Получаем сообщения для обозначения локаций
     internal static string GetLocationStatus(string locationName)
     {
-        return locationName switch
-        {
-            "FarmHouse" => "Отдыхает дома.",
-            "Farm" => "Занимается фермой.",
-            "BusStop" => "На автобусной остановке.",
-            "Town" => "Гуляет по городу.",
-            _ => "Исследует долину."
-        };
+         return LocationStatuses.GetValueOrDefault(locationName, "Исследует долину.");
     }
 }
