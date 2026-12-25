@@ -1,5 +1,6 @@
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewValley;
 
 namespace StardewValleyDiscordRichPresence;
 
@@ -12,6 +13,18 @@ public class ModEntry : Mod
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
+    }
+    
+    // Получаем всю информацию об игроке в сохранении
+    private void LogPlayerInfo()
+    {
+        string playerName = Game1.player.Name;
+        GameLocation location = Game1.currentLocation;
+        int playerMoney = Game1.player.Money;
+        
+        Monitor.Log($"Player Name: {playerName}\n" +
+                    $"Current Location: {location.DisplayName}\n" +
+                    $"Player's money: {playerMoney}", LogLevel.Info);
     }
 
     // Выводим все данные о моде в консоль.
@@ -51,6 +64,8 @@ public class ModEntry : Mod
     private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
     {
         Monitor.Log("Save loaded!", LogLevel.Info);
+        
+        LogPlayerInfo();
     }
     
     // Функция с помощью, который мы объявляем о возвращении в главное меню
