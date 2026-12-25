@@ -6,10 +6,12 @@ namespace StardewValleyDiscordRichPresence;
 
 public class ModEntry : Mod
 {
+    private ModConfig config = new();
+    
     // SMAPI вызывает Entry один раз при загрузке мода.
     public override void Entry(IModHelper helper)
     {
-        ModConfig config = helper.ReadConfig<ModConfig>();
+        this.config = helper.ReadConfig<ModConfig>();
         
         LogModInfo(config.ShowDetails);
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
@@ -80,7 +82,7 @@ public class ModEntry : Mod
     // Функция, с помощью которой мы объявляем о смене локации
     private void OnWarped(object? sender, WarpedEventArgs e)
     {
-        if (!e.IsLocalPlayer)
+        if (!e.IsLocalPlayer || !config.LogLocationChanges)
         {
             return;
         }
