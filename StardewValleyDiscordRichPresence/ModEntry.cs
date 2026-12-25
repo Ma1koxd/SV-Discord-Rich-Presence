@@ -9,7 +9,9 @@ public class ModEntry : Mod
     // SMAPI вызывает Entry один раз при загрузке мода.
     public override void Entry(IModHelper helper)
     {
-        LogModInfo(false);
+        ModConfig config = helper.ReadConfig<ModConfig>();
+        
+        LogModInfo(config.ShowDetails);
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
