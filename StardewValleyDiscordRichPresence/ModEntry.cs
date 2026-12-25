@@ -19,19 +19,14 @@ public class ModEntry : Mod
     // Получаем сообщения для обозначения локаций
     private string GetLocationStatus(string locationName)
     {
-        switch (locationName)
+        return locationName switch
         {
-            case "FarmHouse":
-                return "Отдыхает дома.";
-            case "Farm":
-                return "Занимается фермой.";
-            case "BusStop":
-                return "На автобусной остановке.";
-            case "Town":
-                return "Гуляет по городу.";
-            default:
-                return "Исследует долину.";
-        }
+            "FarmHouse" => "Отдыхает дома.",
+            "Farm" => "Занимается фермой.",
+            "BusStop" => "На автобусной остановке.",
+            "Town" => "Гуляет по городу.",
+            _ => "Исследует долину."
+        };
     }
     
     // Получаем всю информацию об игроке в сохранении
