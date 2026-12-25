@@ -16,19 +16,6 @@ public class ModEntry : Mod
         helper.Events.Player.Warped += OnWarped;
     }
     
-    // Получаем сообщения для обозначения локаций
-    private string GetLocationStatus(string locationName)
-    {
-        return locationName switch
-        {
-            "FarmHouse" => "Отдыхает дома.",
-            "Farm" => "Занимается фермой.",
-            "BusStop" => "На автобусной остановке.",
-            "Town" => "Гуляет по городу.",
-            _ => "Исследует долину."
-        };
-    }
-    
     // Получаем всю информацию об игроке в сохранении
     private void LogPlayerInfo()
     {
@@ -63,7 +50,7 @@ public class ModEntry : Mod
     }
 
     // Формируем строку со всей общей информацией
-    private string GetModSummary(string name, string version, string author)
+    private static string GetModSummary(string name, string version, string author)
     {
         return $"{name} v{version} by {author}";
     }
@@ -100,7 +87,7 @@ public class ModEntry : Mod
         GameLocation oldLocation = e.OldLocation;
         GameLocation newLocation = e.NewLocation;
 
-        string locationStatus = GetLocationStatus(newLocation.Name);
+        string locationStatus = LocationStatusProvider.GetLocationStatus(newLocation.Name);
         
         /*
         // 1-ый вариант как выводить информацию о локации
