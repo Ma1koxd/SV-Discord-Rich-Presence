@@ -18,6 +18,7 @@ public class ModEntry : Mod
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
         helper.Events.Player.Warped += OnWarped;
+        helper.Events.GameLoop.TimeChanged += OnTimeChanged;
     }
     
     // Получаем всю информацию об игроке в сохранении
@@ -72,6 +73,20 @@ public class ModEntry : Mod
         
         LogPlayerInfo();
         LogGameDate();
+    }
+    
+    // Функция, с помощью который мы объявляем об изменении времени в игре
+    private void OnTimeChanged(object? sender, TimeChangedEventArgs e)
+    {
+        if (!config.LogTimeChanges)
+        {
+            return;
+        }
+        
+        int oldTime = e.OldTime;
+        int newTime = e.NewTime;
+        
+        Monitor.Log($"Time changed: {FormatGameTime(oldTime)} -> {FormatGameTime(newTime)}", LogLevel.Info);
     }
     
     // Функция, с помощью который мы объявляем о возвращении в главное меню
