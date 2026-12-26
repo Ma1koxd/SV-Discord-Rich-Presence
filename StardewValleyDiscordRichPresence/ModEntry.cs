@@ -71,6 +71,7 @@ public class ModEntry : Mod
         Monitor.Log("Save loaded!", LogLevel.Info);
         
         LogPlayerInfo();
+        LogGameDate();
     }
     
     // Функция, с помощью который мы объявляем о возвращении в главное меню
@@ -104,5 +105,26 @@ public class ModEntry : Mod
         Monitor.Log($"{playerName} moved from {oldLocation.Name} to {newLocation.Name}.", LogLevel.Info);
         Monitor.Log($"Status: {locationStatus}", LogLevel.Info);
     }
+
+    // Получаем в отформатированном формате (чч:мм) время игры
+    private static string FormatGameTime(int timeOfDay)
+    {
+        int hours = (timeOfDay / 100) % 24;
+        int minutes = timeOfDay % 100;
+
+        return $"{hours:d2}:{minutes:d2}";
+    }
     
+    // Выводим информацию о времени в сохранении
+    private void LogGameDate()
+    {
+        string currentSeason = Game1.CurrentSeasonDisplayName;
+        int currentDayOfMonth = Game1.dayOfMonth;
+        int currentYear = Game1.year;
+
+        int currentTime = Game1.timeOfDay;
+        
+        Monitor.Log($"Current date: {currentSeason}, {currentDayOfMonth} число " +
+               $"| Год {currentYear} | {FormatGameTime(currentTime)}", LogLevel.Info);
+    }
 }
