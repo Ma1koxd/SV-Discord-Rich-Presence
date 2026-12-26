@@ -1,3 +1,4 @@
+using DiscordRPC;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -6,12 +7,16 @@ namespace StardewValleyDiscordRichPresence;
 
 public class ModEntry : Mod
 {
+    private readonly DiscordRpcClient discordClient = new("1586424675817230419");
+    
     private ModConfig config = new();
     
     // SMAPI вызывает Entry один раз при загрузке мода.
     public override void Entry(IModHelper helper)
     {
         this.config = helper.ReadConfig<ModConfig>();
+        
+        Monitor.Log($"Discord Application ID: {discordClient.ApplicationID}", LogLevel.Info);
         
         LogModInfo(config.ShowDetails);
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
