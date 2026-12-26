@@ -1,4 +1,5 @@
 using DiscordRPC;
+using DiscordRPC.Message;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -19,11 +20,17 @@ public class ModEntry : Mod
         Monitor.Log($"Discord Application ID: {discordClient.ApplicationID}", LogLevel.Info);
         
         LogModInfo(config.ShowDetails);
+        
+        // Функции, связанные со SMAPI
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
         helper.Events.Player.Warped += OnWarped;
         helper.Events.GameLoop.TimeChanged += OnTimeChanged;
+        
+        // Функции, связанные с Discord
+        discordClient.OnReady += OnDiscordReady;
+        discordClient.Initialize();
     }
     
     // Получаем всю информацию об игроке в сохранении
@@ -146,5 +153,11 @@ public class ModEntry : Mod
         
         Monitor.Log($"Current date: {currentSeason}, {currentDayOfMonth} число " +
                $"| Год {currentYear} | {FormatGameTime(currentTime)}", LogLevel.Info);
+    }
+    
+    // Функция, с помощью которой мы объявляем о подключении к discord
+    private void OnDiscordReady(object? sender, ReadyMessage e)
+    {
+        Monitor.Log("Successfully connected to Discord!", LogLevel.Info);
     }
 }
