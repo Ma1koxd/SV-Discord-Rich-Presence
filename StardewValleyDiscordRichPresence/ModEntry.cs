@@ -30,6 +30,7 @@ public class ModEntry : Mod
         
         // Функции, связанные с Discord
         discordClient.OnReady += OnDiscordReady;
+        discordClient.SkipIdenticalPresence = false;
         discordClient.Initialize();
     }
     
@@ -76,6 +77,8 @@ public class ModEntry : Mod
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
         Monitor.Log("Game launched!", LogLevel.Info);
+
+        UpdateDiscordPresence("В главном меню", "Выбирает сохранение");
     }
     
     // Функция, с помощью который мы объявляем о загрузке сохранения
@@ -85,6 +88,12 @@ public class ModEntry : Mod
         
         LogPlayerInfo();
         LogGameDate();
+        
+        GameLocation location = Game1.currentLocation;
+
+        string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
+
+        UpdateDiscordPresence(locationStatus, location.DisplayName);
     }
     
     // Функция, с помощью который мы объявляем об изменении времени в игре
@@ -105,21 +114,31 @@ public class ModEntry : Mod
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
         Monitor.Log("Returned to main menu!", LogLevel.Info);
+        
+        UpdateDiscordPresence("В главном меню", "Выбирает сохранение");
     }
 
     // Функция, с помощью которой мы объявляем о смене локации
     private void OnWarped(object? sender, WarpedEventArgs e)
     {
-        if (!e.IsLocalPlayer || !config.LogLocationChanges)
+        if (!e.IsLocalPlayer)
+        {
+            return;
+        }
+        
+        GameLocation newLocation = e.NewLocation;
+
+        string locationStatus = LocationStatusProvider.GetLocationStatus(newLocation.Name);
+        
+        UpdateDiscordPresence(locationStatus, newLocation.DisplayName);
+        
+        if (!config.LogLocationChanges)
         {
             return;
         }
         
         string playerName = e.Player.Name;
         GameLocation oldLocation = e.OldLocation;
-        GameLocation newLocation = e.NewLocation;
-
-        string locationStatus = LocationStatusProvider.GetLocationStatus(newLocation.Name);
         
         /*
         // 1-ый вариант как выводить информацию о локации
@@ -159,8 +178,6 @@ public class ModEntry : Mod
     private void OnDiscordReady(object? sender, ReadyMessage e)
     {
         Monitor.Log("Successfully connected to Discord!", LogLevel.Info);
-        
-        UpdateDiscordPresence("Исследует долину", "Тестирование Discord Rich Presence");
     }
     
     // Формируем и отправляем обновлённый статус в Discord
