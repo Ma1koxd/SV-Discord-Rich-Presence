@@ -155,17 +155,23 @@ public class ModEntry : Mod
                $"| Год {currentYear} | {FormatGameTime(currentTime)}", LogLevel.Info);
     }
     
-    // Функция, с помощью которой мы объявляем о подключении к discord
+    // Функция, с помощью которой мы объявляем о подключении к Discord
     private void OnDiscordReady(object? sender, ReadyMessage e)
     {
         Monitor.Log("Successfully connected to Discord!", LogLevel.Info);
-
+        
+        UpdateDiscordPresence("Исследует долину", "Тестирование Discord Rich Presence");
+    }
+    
+    // Формируем и отправляем обновлённый статус в Discord
+    private void UpdateDiscordPresence(string details, string state)
+    {
         RichPresence presence = new()
         {
-            Details = "Исследует долину",
-            State = "Тестирование Discord Rich Presence"
+            Details = details,
+            State = state
         };
-
+        
         discordClient.SetPresence(presence);
     }
 }
