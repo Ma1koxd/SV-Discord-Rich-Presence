@@ -159,5 +159,13 @@ public class ModEntry : Mod
     private void OnDiscordReady(object? sender, ReadyMessage e)
     {
         Monitor.Log("Successfully connected to Discord!", LogLevel.Info);
+
+        RichPresence presence = new()
+        {
+            Details = "Исследует долину",
+            State = "Тестирование Discord Rich Presence"
+        };
+
+        discordClient.SetPresence(presence);
     }
 }
