@@ -156,17 +156,23 @@ public class ModEntry : Mod
         return $"{hours:d2}:{minutes:d2}";
     }
     
-    // Выводим информацию о времени в сохранении
-    private void LogGameDate()
+    // Формируем строку с текущей игровой датой и временем
+    private static string GetGameDateTime()
     {
         string currentSeason = Game1.CurrentSeasonDisplayName;
         int currentDayOfMonth = Game1.dayOfMonth;
         int currentYear = Game1.year;
 
         int currentTime = Game1.timeOfDay;
-        
-        Monitor.Log($"Current date: {currentSeason}, {currentDayOfMonth} число " +
-               $"| Год {currentYear} | {FormatGameTime(currentTime)}", LogLevel.Info);
+
+        return $"{currentSeason}, {currentDayOfMonth} число " +
+               $"| Год {currentYear} | {FormatGameTime(currentTime)}";
+    }
+    
+    // Выводим информацию о времени в сохранении
+    private void LogGameDate()
+    {
+        Monitor.Log($"Current date: {GetGameDateTime()}", LogLevel.Info);
     }
     
     // Функция, с помощью которой мы объявляем о подключении к Discord
