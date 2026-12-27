@@ -96,6 +96,8 @@ public class ModEntry : Mod
     // Функция, с помощью который мы объявляем об изменении времени в игре
     private void OnTimeChanged(object? sender, TimeChangedEventArgs e)
     {
+        UpdateLocationPresence(Game1.currentLocation);
+        
         if (!config.LogTimeChanges)
         {
             return;
@@ -198,7 +200,7 @@ public class ModEntry : Mod
     {
         string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
         
-        UpdateDiscordPresence(locationStatus, location.DisplayName);
+        UpdateDiscordPresence(locationStatus, GetGameDateTime());
         return locationStatus;
     }
 }
