@@ -162,6 +162,10 @@ public class ModEntry : Mod
     private static string GetGameDateTime()
     {
         string currentSeason = Game1.CurrentSeasonDisplayName;
+
+        // Делаем первую букву названия сезона заглавной
+        currentSeason = char.ToUpper(currentSeason[0]) + currentSeason[1..];
+        
         int currentDayOfMonth = Game1.dayOfMonth;
         int currentYear = Game1.year;
 
