@@ -6,7 +6,7 @@ using StardewValley;
 
 namespace StardewValleyDiscordRichPresence;
 
-public class ModEntry : Mod
+public class ModEntry : Mod 
 {
     private readonly DiscordRpcClient discordClient = new("1586424675817230419");
     
@@ -30,6 +30,7 @@ public class ModEntry : Mod
         
         // Функции, связанные с Discord
         discordClient.OnReady += OnDiscordReady;
+        //      Разрешаем повторную отправку статуса при переподключении Discord.
         discordClient.SkipIdenticalPresence = false;
         discordClient.Initialize();
     }
@@ -89,11 +90,7 @@ public class ModEntry : Mod
         LogPlayerInfo();
         LogGameDate();
         
-        GameLocation location = Game1.currentLocation;
-
-        string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
-
-        UpdateDiscordPresence(locationStatus, location.DisplayName);
+        UpdateLocationPresence(Game1.currentLocation);
     }
     
     // Функция, с помощью который мы объявляем об изменении времени в игре
@@ -128,9 +125,7 @@ public class ModEntry : Mod
         
         GameLocation newLocation = e.NewLocation;
 
-        string locationStatus = LocationStatusProvider.GetLocationStatus(newLocation.Name);
-        
-        UpdateDiscordPresence(locationStatus, newLocation.DisplayName);
+        string locationStatus = UpdateLocationPresence(newLocation);
         
         if (!config.LogLocationChanges)
         {
@@ -190,5 +185,14 @@ public class ModEntry : Mod
         };
         
         discordClient.SetPresence(presence);
+    }
+    
+    // Обновляем статус Discord и возвращаем описание локации для логирования
+    private string UpdateLocationPresence(GameLocation location)
+    {
+        string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
+        
+        UpdateDiscordPresence(locationStatus, location.DisplayName);
+        return locationStatus;
     }
 }
