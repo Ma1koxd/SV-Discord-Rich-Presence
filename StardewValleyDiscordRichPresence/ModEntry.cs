@@ -203,10 +203,12 @@ public class ModEntry : Mod
     // Обновляем статус Discord и возвращаем описание локации для логирования
     private string UpdateLocationPresence(GameLocation location)
     {
-        string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
+        LocationInfo locationInfo = LocationStatusProvider.GetLocationInfo(location.Name);
         
-        UpdateDiscordPresence(locationStatus, GetGameDateTime(), CreateAssets("farmhouse", "Фермерский дом"));
-        return locationStatus;
+        Assets locationAssets = CreateAssets(locationInfo.ImageKey, location.DisplayName);
+        
+        UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(), locationAssets);
+        return locationInfo.Status;
     }
     
     // Создаём объект с изображением и подсказкой для Discord

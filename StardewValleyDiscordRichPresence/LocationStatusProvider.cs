@@ -4,17 +4,22 @@
 // чтобы упростить их добавление и дальнейшую поддержку.
 internal static class LocationStatusProvider
 {
-    private static readonly Dictionary<string, string> LocationStatuses = new()
+    private static readonly Dictionary<string, LocationInfo> LocationStatuses = new()
     {
-        { "FarmHouse", "Отдыхает дома." },
-        { "Farm", "Занимается фермой." },
-        { "BusStop", "На автобусной остановке." },
-        { "Town", "Гуляет по городу." }
+        { "FarmHouse", new("Отдыхает дома.", "farmhouse") },
+        { "Farm", new("Занимается фермой.", "farm") },
+        { "BusStop", new("На автобусной остановке.", "busstop") },
+        { "Town", new("Гуляет по городу.", "town") },
+        { "Beach", new("Отдыхает на пляже.", "beach") }
     };
     
-    // Получаем сообщения для обозначения локаций
-    internal static string GetLocationStatus(string locationName)
+    // Используем для локаций, отсутствующих в словаре
+    private static readonly LocationInfo DefaultLocation =
+        new("Исследует долину.", "farmhouse");
+    
+    // Получаем описание активности и ключ изображения по названию локации.
+    internal static LocationInfo GetLocationInfo(string locationName)
     {
-         return LocationStatuses.GetValueOrDefault(locationName, "Исследует долину.");
+         return LocationStatuses.GetValueOrDefault(locationName, DefaultLocation);
     }
 }
