@@ -193,7 +193,12 @@ public class ModEntry : Mod
         RichPresence presence = new()
         {
             Details = details,
-            State = state
+            State = state,
+            Assets = new()
+            {
+                LargeImageKey = "farmhouse",
+                LargeImageText = "Фермерский дом"
+            }
         };
         
         discordClient.SetPresence(presence);
