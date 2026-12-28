@@ -15,7 +15,7 @@ internal static class LocationStatusProvider
     
     // Используем для локаций, отсутствующих в словаре
     private static readonly LocationInfo DefaultLocation =
-        new("Исследует долину.", "farmhouse");
+        new("Исследует долину.", "default");
     
     // Получаем описание активности и ключ изображения по названию локации.
     internal static LocationInfo GetLocationInfo(string locationName)

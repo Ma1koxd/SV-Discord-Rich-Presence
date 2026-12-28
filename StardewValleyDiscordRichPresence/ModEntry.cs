@@ -47,6 +47,16 @@ public class ModEntry : Mod
                     $"Player's money: {playerMoney}", LogLevel.Info);
     }
 
+    // Устанавливаем статус Discord для главного меню.
+    private void UpdateMainMenuPresence()
+    {
+        UpdateDiscordPresence(
+            "В главном меню", 
+            "Выбирает сохранение", 
+            CreateAssets("mainmenu", "Главное меню")
+            );
+    }
+    
     // Выводим все данные о моде в консоль.
     private void LogModInfo(bool showDetails)
     {
@@ -79,7 +89,7 @@ public class ModEntry : Mod
     {
         Monitor.Log("Game launched!", LogLevel.Info);
 
-        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", CreateAssets("farmhouse", "Фермерский дом"));
+        UpdateMainMenuPresence();
     }
     
     // Функция, с помощью который мы объявляем о загрузке сохранения
@@ -113,8 +123,8 @@ public class ModEntry : Mod
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
         Monitor.Log("Returned to main menu!", LogLevel.Info);
-        
-        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", CreateAssets("farmhouse", "Фермерский дом"));
+
+        UpdateMainMenuPresence();
     }
 
     // Функция, с помощью которой мы объявляем о смене локации
