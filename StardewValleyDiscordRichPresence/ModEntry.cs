@@ -79,7 +79,7 @@ public class ModEntry : Mod
     {
         Monitor.Log("Game launched!", LogLevel.Info);
 
-        UpdateDiscordPresence("В главном меню", "Выбирает сохранение");
+        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", "farmhouse");
     }
     
     // Функция, с помощью который мы объявляем о загрузке сохранения
@@ -114,7 +114,7 @@ public class ModEntry : Mod
     {
         Monitor.Log("Returned to main menu!", LogLevel.Info);
         
-        UpdateDiscordPresence("В главном меню", "Выбирает сохранение");
+        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", "farmhouse");
     }
 
     // Функция, с помощью которой мы объявляем о смене локации
@@ -188,7 +188,7 @@ public class ModEntry : Mod
     }
     
     // Формируем и отправляем обновлённый статус в Discord
-    private void UpdateDiscordPresence(string details, string state)
+    private void UpdateDiscordPresence(string details, string state, string imageKey)
     {
         RichPresence presence = new()
         {
@@ -196,7 +196,7 @@ public class ModEntry : Mod
             State = state,
             Assets = new()
             {
-                LargeImageKey = "farmhouse",
+                LargeImageKey = imageKey,
                 LargeImageText = "Фермерский дом"
             }
         };
@@ -209,7 +209,7 @@ public class ModEntry : Mod
     {
         string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
         
-        UpdateDiscordPresence(locationStatus, GetGameDateTime());
+        UpdateDiscordPresence(locationStatus, GetGameDateTime(), "farmhouse");
         return locationStatus;
     }
 }
