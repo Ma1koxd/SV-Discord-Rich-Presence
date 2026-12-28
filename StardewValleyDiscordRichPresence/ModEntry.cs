@@ -79,7 +79,7 @@ public class ModEntry : Mod
     {
         Monitor.Log("Game launched!", LogLevel.Info);
 
-        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", "farmhouse");
+        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", CreateAssets("farmhouse", "Фермерский дом"));
     }
     
     // Функция, с помощью который мы объявляем о загрузке сохранения
@@ -114,7 +114,7 @@ public class ModEntry : Mod
     {
         Monitor.Log("Returned to main menu!", LogLevel.Info);
         
-        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", "farmhouse");
+        UpdateDiscordPresence("В главном меню", "Выбирает сохранение", CreateAssets("farmhouse", "Фермерский дом"));
     }
 
     // Функция, с помощью которой мы объявляем о смене локации
@@ -188,17 +188,13 @@ public class ModEntry : Mod
     }
     
     // Формируем и отправляем обновлённый статус в Discord
-    private void UpdateDiscordPresence(string details, string state, string imageKey)
+    private void UpdateDiscordPresence(string details, string state, Assets assets)
     {
         RichPresence presence = new()
         {
             Details = details,
             State = state,
-            Assets = new()
-            {
-                LargeImageKey = imageKey,
-                LargeImageText = "Фермерский дом"
-            }
+            Assets = assets
         };
         
         discordClient.SetPresence(presence);
@@ -209,7 +205,19 @@ public class ModEntry : Mod
     {
         string locationStatus = LocationStatusProvider.GetLocationStatus(location.Name);
         
-        UpdateDiscordPresence(locationStatus, GetGameDateTime(), "farmhouse");
+        UpdateDiscordPresence(locationStatus, GetGameDateTime(), CreateAssets("farmhouse", "Фермерский дом"));
         return locationStatus;
+    }
+    
+    // Создаём объект с изображением и подсказкой для Discord
+    private static Assets CreateAssets(string imageKey, string imageText)
+    {
+        Assets assets = new()
+        {
+            LargeImageKey = imageKey,
+            LargeImageText = imageText
+        };
+        
+        return assets;
     }
 }
