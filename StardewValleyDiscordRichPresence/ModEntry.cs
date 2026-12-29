@@ -3,6 +3,7 @@ using DiscordRPC.Message;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Network;
 
 namespace StardewValleyDiscordRichPresence;
 
@@ -27,6 +28,7 @@ public class ModEntry : Mod
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
         helper.Events.Player.Warped += OnWarped;
         helper.Events.GameLoop.TimeChanged += OnTimeChanged;
+        helper.Events.GameLoop.DayStarted += OnDayStarted;
         
         // Функции, связанные с Discord
         discordClient.OnReady += OnDiscordReady;
@@ -47,6 +49,17 @@ public class ModEntry : Mod
                     $"Player's money: {playerMoney}", LogLevel.Info);
     }
 
+    // Получаем всю информацию о погоде
+    private void LogWeather(GameLocation location)
+    {
+        LocationWeather weather = location.GetWeather();
+        
+        Monitor.Log($"Current weather: {weather.Weather}\n" +
+                    $"Weather tomorrow: {weather.WeatherForTomorrow}\n" +
+                    $"Raining right now?: {weather.IsRaining}\n" +
+                    $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
+    }
+    
     // Устанавливаем статус Discord для главного меню.
     private void UpdateMainMenuPresence()
     {
@@ -98,7 +111,6 @@ public class ModEntry : Mod
         Monitor.Log("Save loaded!", LogLevel.Info);
         
         LogPlayerInfo();
-        LogGameDate();
         
         UpdateLocationPresence(Game1.currentLocation);
     }
@@ -157,6 +169,15 @@ public class ModEntry : Mod
         // 2-ой вариант как выводить информацию о локации
         Monitor.Log($"{playerName} moved from {oldLocation.Name} to {newLocation.Name}.", LogLevel.Info);
         Monitor.Log($"Status: {locationStatus}", LogLevel.Info);
+    }
+    
+    // Функция, с помощью которой мы объявляем о смене локации
+    private void OnDayStarted(object? sender, DayStartedEventArgs e)
+    {
+        Monitor.Log("New Day Started!", LogLevel.Info);
+        
+        LogGameDate();
+        LogWeather(Game1.currentLocation);
     }
 
     // Получаем в отформатированном формате (чч:мм) время игры
