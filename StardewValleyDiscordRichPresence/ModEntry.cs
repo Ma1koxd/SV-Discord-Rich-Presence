@@ -54,8 +54,11 @@ public class ModEntry : Mod
     {
         LocationWeather weather = location.GetWeather();
         
-        Monitor.Log($"Current weather: {weather.Weather}\n" +
-                    $"Weather tomorrow: {weather.WeatherForTomorrow}\n" +
+        string currentWeather = WeatherStatusProvider.GetWeatherName(weather.Weather);
+        string tomorrowWeather = WeatherStatusProvider.GetWeatherName(weather.WeatherForTomorrow);
+        
+        Monitor.Log($"Current weather: {currentWeather} ({weather.Weather})\n" +
+                    $"Weather tomorrow: {tomorrowWeather} ({weather.WeatherForTomorrow})\n" +
                     $"Raining right now?: {weather.IsRaining}\n" +
                     $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
     }
