@@ -217,6 +217,9 @@ public class ModEntry : Mod
         
         Assets locationAssets = CreateAssets(locationInfo.ImageKey, location.DisplayName);
         
+        locationAssets.SmallImageKey = Game1.currentSeason;
+        locationAssets.SmallImageText = Game1.CurrentSeasonDisplayName;
+        
         UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(), locationAssets);
         return locationInfo.Status;
     }
