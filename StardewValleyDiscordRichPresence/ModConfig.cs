@@ -8,4 +8,8 @@ internal class ModConfig
     public bool LogLocationChanges { get; set; } = true;
     // Включает/выключает подробный вывод информации об изменении времени.
     public bool LogTimeChanges { get; set; } = false;
+    // Определяет, что отображается в тексте статуса Discord -> сезон или погода.
+    public TextMode TextMode { get; set; } = TextMode.Season;
+    // Включает/выключает отображение маленькой картинки в Discord.
+    public bool ShowSmallImage { get; set; } = true;
 }

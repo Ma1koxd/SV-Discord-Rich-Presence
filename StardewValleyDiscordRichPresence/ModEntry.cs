@@ -171,7 +171,7 @@ public class ModEntry : Mod
         Monitor.Log($"Status: {locationStatus}", LogLevel.Info);
     }
     
-    // Функция, с помощью которой мы объявляем о смене локации
+    // Функция, с помощью которой мы объявляем о начале нового дня
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
         Monitor.Log("New Day Started!", LogLevel.Info);
@@ -238,8 +238,11 @@ public class ModEntry : Mod
         
         Assets locationAssets = CreateAssets(locationInfo.ImageKey, location.DisplayName);
         
-        locationAssets.SmallImageKey = Game1.currentSeason;
-        locationAssets.SmallImageText = Game1.CurrentSeasonDisplayName;
+        if (config.ShowSmallImage)
+        {
+            locationAssets.SmallImageKey = Game1.currentSeason;
+            locationAssets.SmallImageText = Game1.CurrentSeasonDisplayName;
+        }
         
         UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(), locationAssets);
         return locationInfo.Status;
