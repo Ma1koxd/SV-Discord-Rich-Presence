@@ -193,26 +193,36 @@ public class ModEntry : Mod
     }
     
     // Формируем строку с текущей игровой датой и временем
-    private static string GetGameDateTime()
+    private static string GetGameDateTime(TextMode mode)
     {
         string currentSeason = Game1.CurrentSeasonDisplayName;
 
         // Делаем первую букву названия сезона заглавной
         currentSeason = char.ToUpper(currentSeason[0]) + currentSeason[1..];
         
+        LocationWeather weather = Game1.currentLocation.GetWeather();
+        string currentWeather = WeatherStatusProvider.GetWeatherName(weather.Weather);
+        
+        string displayText = mode switch
+        {
+            TextMode.Season => currentSeason,
+            TextMode.Weather => currentWeather,
+            _ => currentSeason,
+        };
+        
         int currentDayOfMonth = Game1.dayOfMonth;
         int currentYear = Game1.year;
 
         int currentTime = Game1.timeOfDay;
 
-        return $"{currentSeason}, {currentDayOfMonth} число " +
+        return $"{displayText}, {currentDayOfMonth} число " +
                $"| Год {currentYear} | {FormatGameTime(currentTime)}";
     }
     
     // Выводим информацию о времени в сохранении
     private void LogGameDate()
     {
-        Monitor.Log($"Current date: {GetGameDateTime()}", LogLevel.Info);
+        Monitor.Log($"Current date: {GetGameDateTime(config.TextMode)}", LogLevel.Info);
     }
     
     // Функция, с помощью которой мы объявляем о подключении к Discord
@@ -247,7 +257,7 @@ public class ModEntry : Mod
             locationAssets.SmallImageText = Game1.CurrentSeasonDisplayName;
         }
         
-        UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(), locationAssets);
+        UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
         return locationInfo.Status;
     }
     
