@@ -60,7 +60,8 @@ public class ModEntry : Mod
         Monitor.Log($"Current weather: {currentWeather} ({weather.Weather})\n" +
                     $"Weather tomorrow: {tomorrowWeather} ({weather.WeatherForTomorrow})\n" +
                     $"Raining right now?: {weather.IsRaining}\n" +
-                    $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
+                    $"Green rain right now?: {weather.IsGreenRain}\n" +
+                    $"Weather image key: {GetWeatherImageKey(location)}", LogLevel.Info);
     }
     
     // Устанавливаем статус Discord для главного меню.
@@ -230,6 +231,12 @@ public class ModEntry : Mod
         return currentWeather;
     }
     
+    // Получаем название-ключ для маленькой картинки в Discord
+    private static string GetWeatherImageKey(GameLocation location)
+    {
+        return location.GetWeather().Weather.ToLowerInvariant();
+    }
+    
     // Выводим информацию о времени в сохранении
     private void LogGameDate()
     {
@@ -264,8 +271,16 @@ public class ModEntry : Mod
         
         if (config.ShowSmallImage)
         {
-            locationAssets.SmallImageKey = Game1.currentSeason;
-            locationAssets.SmallImageText = Game1.CurrentSeasonDisplayName;
+            if (config.TextMode == TextMode.Season)
+            {
+                locationAssets.SmallImageKey = GetWeatherImageKey(location);
+                locationAssets.SmallImageText = GetCurrentWeatherName();
+            }
+            else if (config.TextMode == TextMode.Weather)
+            {
+                locationAssets.SmallImageKey = Game1.currentSeason;
+                locationAssets.SmallImageText = GetCurrentSeasonName();
+            }
         }
         
         UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
