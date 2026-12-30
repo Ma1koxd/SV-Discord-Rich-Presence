@@ -195,19 +195,11 @@ public class ModEntry : Mod
     // Формируем строку с текущей игровой датой и временем
     private static string GetGameDateTime(TextMode mode)
     {
-        string currentSeason = Game1.CurrentSeasonDisplayName;
-
-        // Делаем первую букву названия сезона заглавной
-        currentSeason = char.ToUpper(currentSeason[0]) + currentSeason[1..];
-        
-        LocationWeather weather = Game1.currentLocation.GetWeather();
-        string currentWeather = WeatherStatusProvider.GetWeatherName(weather.Weather);
-        
         string displayText = mode switch
         {
-            TextMode.Season => currentSeason,
-            TextMode.Weather => currentWeather,
-            _ => currentSeason,
+            TextMode.Season => GetCurrentSeasonName(),
+            TextMode.Weather => GetCurrentWeatherName(),
+            _ => GetCurrentSeasonName(),
         };
         
         int currentDayOfMonth = Game1.dayOfMonth;
@@ -217,6 +209,25 @@ public class ModEntry : Mod
 
         return $"{displayText}, {currentDayOfMonth} число " +
                $"| Год {currentYear} | {FormatGameTime(currentTime)}";
+    }
+    
+    // Получаем название сезона с заглавной буквы
+    private static string GetCurrentSeasonName()
+    {
+        string currentSeason = Game1.CurrentSeasonDisplayName;
+        
+        currentSeason = char.ToUpper(currentSeason[0]) + currentSeason[1..];
+
+        return currentSeason;
+    }
+    
+    // Получаем название погоды
+    private static string GetCurrentWeatherName()
+    {
+        LocationWeather weather = Game1.currentLocation.GetWeather();
+        string currentWeather = WeatherStatusProvider.GetWeatherName(weather.Weather);
+        
+        return currentWeather;
     }
     
     // Выводим информацию о времени в сохранении
