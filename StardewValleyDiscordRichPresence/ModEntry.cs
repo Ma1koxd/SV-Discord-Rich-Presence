@@ -24,8 +24,6 @@ public class ModEntry : Mod
     {
         this.config = helper.ReadConfig<ModConfig>();
         
-        Monitor.Log($"Game language: {helper.Translation.LocaleEnum}", LogLevel.Info);
-        
         discordService = new(ApplicationId, Monitor); 
         
         Monitor.Log($"Discord Application ID: {ApplicationId}", LogLevel.Info);
@@ -262,6 +260,8 @@ public class ModEntry : Mod
     {
         LocationInfo locationInfo = LocationStatusProvider.GetLocationInfo(location.Name);
         
+        string locationStatus = Helper.Translation.Get(locationInfo.StatusKey);
+        
         Assets locationAssets;
 
         if (config.TextMode == TextMode.Season && config.ShowSmallImage)
@@ -294,8 +294,8 @@ public class ModEntry : Mod
             Monitor.Log($"Small image key: {locationAssets.SmallImageKey ?? "None"}", LogLevel.Info);
         }
         
-        discordService?.UpdatePresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
-        return locationInfo.Status;
+        discordService?.UpdatePresence(locationStatus, GetGameDateTime(config.TextMode), locationAssets);
+        return locationStatus;
     }
 
     // Освобождаем ресурсы Discord при завершении работы мода

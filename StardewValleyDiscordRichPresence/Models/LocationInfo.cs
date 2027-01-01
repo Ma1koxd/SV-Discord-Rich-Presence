@@ -1,16 +1,16 @@
 ﻿namespace StardewValleyDiscordRichPresence.Models;
 
-// Инициализируем описание активности и ключ изображения локации.
+// Инициализируем ключ перевода описания активности и ключ изображения локации.
 internal class LocationInfo
 {
-    // Получаем статус активности для нашего Discord
-    public string Status { get; }
+    // Получаем ключ перевода статуса активности для нашего Discord
+    public string StatusKey { get; }
     // Получаем ключ к картинке, которая будет в статусе
     public string ImageKey { get; }
-    // Получаем информацию (статус+активность) в одном объекте
-    public LocationInfo(string status, string imageKey)
+    // Получаем ключ перевода статуса для локации
+    public LocationInfo(string statusKey, string imageKey)
     {
-        Status = status;
+        StatusKey = statusKey;
         ImageKey = imageKey;
     }
 }

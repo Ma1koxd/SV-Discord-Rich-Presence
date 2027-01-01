@@ -8,16 +8,16 @@ internal static class LocationStatusProvider
 {
     private static readonly Dictionary<string, LocationInfo> LocationStatuses = new()
     {
-        { "FarmHouse", new("Отдыхает дома.", "farmhouse") },
-        { "Farm", new("Занимается фермой.", "farm") },
-        { "BusStop", new("На автобусной остановке.", "busstop") },
-        { "Town", new("Гуляет по городу.", "town") },
-        { "Beach", new("Отдыхает на пляже.", "beach") }
+        { "FarmHouse", new("location.farmhouse", "farmhouse") },
+        { "Farm", new("location.farm", "farm") },
+        { "BusStop", new("location.bus-stop", "busstop") },
+        { "Town", new("location.town", "town") },
+        { "Beach", new("location.beach", "beach") }
     };
     
     // Используем для локаций, отсутствующих в словаре
     private static readonly LocationInfo DefaultLocation =
-        new("Исследует долину.", "default");
+        new("location.default", "default");
     
     // Получаем описание активности и ключ изображения по названию локации.
     internal static LocationInfo GetLocationInfo(string locationName)

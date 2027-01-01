@@ -1,5 +1,12 @@
 ﻿{
   "menu.details": "В главном меню",
   "menu.state": "Выбирает сохранение",
-  "menu.image-text": "Главное меню"
+  "menu.image-text": "Главное меню",
+  
+  "location.farmhouse": "Отдыхает дома.",
+  "location.farm": "Занимается фермой.",
+  "location.bus-stop": "На автобусной остановке.",
+  "location.town": "Гуляет по городу.",
+  "location.beach": "Отдыхает на пляже.",
+  "location.default": "Исследует долину."
 }

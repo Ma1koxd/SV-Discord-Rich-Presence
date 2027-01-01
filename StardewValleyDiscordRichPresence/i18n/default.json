@@ -1,5 +1,12 @@
 ﻿{
   "menu.details": "In the main menu",
   "menu.state": "Choosing a save",
-  "menu.image-text": "Main menu"
+  "menu.image-text": "Main menu",
+  
+  "location.farmhouse": "Resting at home.",
+  "location.farm": "Working on the farm.",
+  "location.bus-stop": "At the bus stop.",
+  "location.town": "Walking around town.",
+  "location.beach": "Relaxing at the beach.",
+  "location.default": "Exploring the valley."
 }
