@@ -102,12 +102,19 @@ public class ModEntry : Mod
         return $"{name} v{version} by {author}";
     }
     
-    // Обновляем статус главного меню при смене языка игры.
+    // Обновляем статус Discord при смене языка с учётом состояния игры.
     private void OnLocaleChanged(object? sender, LocaleChangedEventArgs e)
     {
         Monitor.Log($"Language changed {e.OldLanguage} -> {e.NewLanguage}", LogLevel.Info);
 
-        UpdateMainMenuPresence();
+        if (Context.IsWorldReady)
+        {
+            UpdateLocationPresence(Game1.currentLocation);
+        }
+        else
+        {
+            UpdateMainMenuPresence();
+        }
     }
     
     // Устанавливаем статус главного меню после запуска игры.
