@@ -8,5 +8,15 @@
   "location.bus-stop": "На автобусной остановке.",
   "location.town": "Гуляет по городу.",
   "location.beach": "Отдыхает на пляже.",
-  "location.default": "Исследует долину."
+  "location.default": "Исследует долину.",
+
+  "weather.sunny": "Солнечно",
+  "weather.rain": "Дождь",
+  "weather.green-rain": "Зелёный дождь",
+  "weather.wind": "Ветрено",
+  "weather.storm": "Гроза",
+  "weather.snow": "Снег",
+  "weather.festival": "Фестиваль",
+  "weather.wedding": "Свадьба",
+  "weather.unknown": "Неизвестная погода"
 }

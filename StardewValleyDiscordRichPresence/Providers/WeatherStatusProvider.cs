@@ -4,22 +4,22 @@ namespace StardewValleyDiscordRichPresence.Providers;
 
 internal static class WeatherStatusProvider
 {
-    // Сопоставляем игровые идентификаторы погоды с русскими названиями.
-    private static readonly Dictionary<string, string> WeatherNames = new()
+    // Сопоставляем игровые идентификаторы погоды с ключами переводов
+    private static readonly Dictionary<string, string> WeatherKeys = new()
     {
-        { Game1.weather_sunny, "Солнечно" },
-        { Game1.weather_rain, "Дождь" },
-        { Game1.weather_green_rain, "Зелёный дождь" },
-        { Game1.weather_debris, "Ветрено" },
-        { Game1.weather_lightning, "Гроза" },
-        { Game1.weather_snow, "Снег" },
-        { Game1.weather_festival, "Фестиваль" },
-        { Game1.weather_wedding, "Свадьба" }
+        { Game1.weather_sunny, "weather.sunny" },
+        { Game1.weather_rain, "weather.rain" },
+        { Game1.weather_green_rain, "weather.green-rain" },
+        { Game1.weather_debris, "weather.wind" },
+        { Game1.weather_lightning, "weather.storm" },
+        { Game1.weather_snow, "weather.snow" },
+        { Game1.weather_festival, "weather.festival" },
+        { Game1.weather_wedding, "weather.wedding" }
     };
 
-    // Получаем локализованное название погоды по её игровому идентификатору
-    internal static string GetWeatherName(string weather)
+    // Получаем ключ перевода погоды по её игровому идентификатору
+    internal static string GetWeatherKey(string weather)
     {
-        return WeatherNames.GetValueOrDefault(weather, "Неизвестная погода");
+        return WeatherKeys.GetValueOrDefault(weather, "weather.unknown");
     }
 }

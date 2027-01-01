@@ -60,11 +60,11 @@ public class ModEntry : Mod
     {
         LocationWeather weather = location.GetWeather();
         
-        string currentWeather = WeatherStatusProvider.GetWeatherName(weather.Weather);
-        string tomorrowWeather = WeatherStatusProvider.GetWeatherName(weather.WeatherForTomorrow);
+        string currentWeather = WeatherStatusProvider.GetWeatherKey(weather.Weather);
+        string tomorrowWeather = WeatherStatusProvider.GetWeatherKey(weather.WeatherForTomorrow);
         
-        Monitor.Log($"Current weather: {currentWeather} ({weather.Weather})\n" +
-                    $"Weather tomorrow: {tomorrowWeather} ({weather.WeatherForTomorrow})\n" +
+        Monitor.Log($"Current weather: {Helper.Translation.Get(currentWeather)} ({weather.Weather})\n" +
+                    $"Weather tomorrow: {Helper.Translation.Get(tomorrowWeather)} ({weather.WeatherForTomorrow})\n" +
                     $"Raining right now?: {weather.IsRaining}\n" +
                     $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
     }
@@ -202,7 +202,7 @@ public class ModEntry : Mod
     }
     
     // Формируем строку с текущей игровой датой и временем
-    private static string GetGameDateTime(TextMode mode)
+    private string GetGameDateTime(TextMode mode)
     {
         string displayText = mode switch
         {
@@ -235,12 +235,12 @@ public class ModEntry : Mod
     }
     
     // Получаем название погоды
-    private static string GetCurrentWeatherName()
+    private string GetCurrentWeatherName()
     {
         LocationWeather weather = Game1.currentLocation.GetWeather();
-        string currentWeather = WeatherStatusProvider.GetWeatherName(weather.Weather);
+        string currentWeather = WeatherStatusProvider.GetWeatherKey(weather.Weather);
         
-        return currentWeather;
+        return Helper.Translation.Get(currentWeather);
     }
     
     // Получаем название-ключ для маленькой картинки в Discord

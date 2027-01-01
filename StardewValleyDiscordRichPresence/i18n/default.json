@@ -8,5 +8,15 @@
   "location.bus-stop": "At the bus stop.",
   "location.town": "Walking around town.",
   "location.beach": "Relaxing at the beach.",
-  "location.default": "Exploring the valley."
+  "location.default": "Exploring the valley.",
+  
+  "weather.sunny": "Sunny",
+  "weather.rain": "Rain",
+  "weather.green-rain": "Green Rain",
+  "weather.wind": "Windy",
+  "weather.storm": "Thunderstorm",
+  "weather.snow": "Snow",
+  "weather.festival": "Festival",
+  "weather.wedding": "Wedding",
+  "weather.unknown": "Unknown weather"
 }
