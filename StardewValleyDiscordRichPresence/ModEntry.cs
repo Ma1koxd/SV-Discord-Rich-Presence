@@ -23,6 +23,9 @@ public class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         this.config = helper.ReadConfig<ModConfig>();
+        
+        Monitor.Log($"Game language: {helper.Translation.LocaleEnum}", LogLevel.Info);
+        
         discordService = new(ApplicationId, Monitor); 
         
         Monitor.Log($"Discord Application ID: {ApplicationId}", LogLevel.Info);
@@ -36,6 +39,7 @@ public class ModEntry : Mod
         helper.Events.Player.Warped += OnWarped;
         helper.Events.GameLoop.TimeChanged += OnTimeChanged;
         helper.Events.GameLoop.DayStarted += OnDayStarted;
+        helper.Events.Content.LocaleChanged += OnLocaleChanged;
         
         // Функции, связанные с Discord
         discordService.Initialize();
@@ -70,9 +74,14 @@ public class ModEntry : Mod
     // Устанавливаем статус Discord для главного меню.
     private void UpdateMainMenuPresence()
     {
+        string details = Helper.Translation.Get("menu.details");
+        string state = Helper.Translation.Get("menu.state");
+        string imageText = Helper.Translation.Get("menu.image-text");
+        
         discordService?.UpdatePresence(
-            "В главном меню", 
-            "Выбирает сохранение", DiscordAssetsFactory.Create("mainmenu", "Главное меню")
+            details, 
+            state, 
+            DiscordAssetsFactory.Create("mainmenu", imageText)
             );
     }
     
@@ -101,6 +110,14 @@ public class ModEntry : Mod
     private static string GetModSummary(string name, string version, string author)
     {
         return $"{name} v{version} by {author}";
+    }
+    
+    // Функция, с помощью которой мы объявляем о смене языка игры
+    private void OnLocaleChanged(object? sender, LocaleChangedEventArgs e)
+    {
+        Monitor.Log($"Language changed {e.OldLanguage} -> {e.NewLanguage}", LogLevel.Info);
+
+        UpdateMainMenuPresence();
     }
     
     // Функция, с помощью который мы объявляем о запуске игры
