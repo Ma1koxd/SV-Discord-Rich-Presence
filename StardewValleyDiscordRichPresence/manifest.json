@@ -2,8 +2,11 @@
   "Name": "Stardew Valley Discord Rich Presence",
   "Author": "Ma1koxd",
   "Version": "0.1.0",
-  "Description": "Учебный мод для Discord Rich Presence. (мб когда-нибудь доделаю до конца)",
+  "Description": "Displays your current location, season, weather and in-game time on Discord using Rich Presence.",
   "UniqueID": "Ma1koxd.StardewValleyDiscordRichPresence",
   "EntryDll": "StardewValleyDiscordRichPresence.dll",
-  "MinimumApiVersion": "4.0.0"
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [
+    "GitHub:Ma1koxd/SV-Discord-Rich-Presence"
+  ]
 }
