@@ -1,16 +1,18 @@
 using DiscordRPC;
-using DiscordRPC.Message;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Network;
+using StardewValleyDiscordRichPresence.Discord;
 using StardewValleyDiscordRichPresence.Formatters;
 
 namespace StardewValleyDiscordRichPresence;
 
 public class ModEntry : Mod 
 {
-    private readonly DiscordRpcClient discordClient = new("1586424675817230419");
+    private const string ApplicationId = "1586424675817230419";
+
+    private DiscordService? discordService;
     
     private ModConfig config = new();
     
@@ -18,8 +20,9 @@ public class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         this.config = helper.ReadConfig<ModConfig>();
+        discordService = new(ApplicationId, Monitor); 
         
-        Monitor.Log($"Discord Application ID: {discordClient.ApplicationID}", LogLevel.Info);
+        Monitor.Log($"Discord Application ID: {ApplicationId}", LogLevel.Info);
         
         LogModInfo(config.ShowDetails);
         
@@ -32,10 +35,7 @@ public class ModEntry : Mod
         helper.Events.GameLoop.DayStarted += OnDayStarted;
         
         // Функции, связанные с Discord
-        discordClient.OnReady += OnDiscordReady;
-        //      Разрешаем повторную отправку статуса при переподключении Discord.
-        discordClient.SkipIdenticalPresence = false;
-        discordClient.Initialize();
+        discordService.Initialize();
     }
     
     // Получаем всю информацию об игроке в сохранении
@@ -67,7 +67,7 @@ public class ModEntry : Mod
     // Устанавливаем статус Discord для главного меню.
     private void UpdateMainMenuPresence()
     {
-        UpdateDiscordPresence(
+        discordService?.UpdatePresence(
             "В главном меню", 
             "Выбирает сохранение", 
             CreateAssets("mainmenu", "Главное меню")
@@ -238,25 +238,6 @@ public class ModEntry : Mod
         Monitor.Log($"Current date: {GetGameDateTime(config.TextMode)}", LogLevel.Info);
     }
     
-    // Функция, с помощью которой мы объявляем о подключении к Discord
-    private void OnDiscordReady(object? sender, ReadyMessage e)
-    {
-        Monitor.Log("Successfully connected to Discord!", LogLevel.Info);
-    }
-    
-    // Формируем и отправляем обновлённый статус в Discord
-    private void UpdateDiscordPresence(string details, string state, Assets assets)
-    {
-        RichPresence presence = new()
-        {
-            Details = details,
-            State = state,
-            Assets = assets
-        };
-        
-        discordClient.SetPresence(presence);
-    }
-    
     // Обновляем статус Discord и возвращаем описание локации для логирования
     private string UpdateLocationPresence(GameLocation location, bool logImageKey = false)
     {
@@ -283,7 +264,7 @@ public class ModEntry : Mod
             Monitor.Log($"Small image key: {locationAssets.SmallImageKey ?? "None"}", LogLevel.Info);
         }
         
-        UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
+        discordService?.UpdatePresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
         return locationInfo.Status;
     }
     
