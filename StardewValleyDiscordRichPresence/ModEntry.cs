@@ -60,8 +60,7 @@ public class ModEntry : Mod
         Monitor.Log($"Current weather: {currentWeather} ({weather.Weather})\n" +
                     $"Weather tomorrow: {tomorrowWeather} ({weather.WeatherForTomorrow})\n" +
                     $"Raining right now?: {weather.IsRaining}\n" +
-                    $"Green rain right now?: {weather.IsGreenRain}\n" +
-                    $"Weather image key: {GetWeatherImageKey(location)}", LogLevel.Info);
+                    $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
     }
     
     // Устанавливаем статус Discord для главного меню.
@@ -116,7 +115,7 @@ public class ModEntry : Mod
         
         LogPlayerInfo();
         
-        UpdateLocationPresence(Game1.currentLocation);
+        UpdateLocationPresence(Game1.currentLocation, logImageKey: true);
     }
     
     // Функция, с помощью который мы объявляем об изменении времени в игре
@@ -263,7 +262,7 @@ public class ModEntry : Mod
     }
     
     // Обновляем статус Discord и возвращаем описание локации для логирования
-    private string UpdateLocationPresence(GameLocation location)
+    private string UpdateLocationPresence(GameLocation location, bool logImageKey = false)
     {
         LocationInfo locationInfo = LocationStatusProvider.GetLocationInfo(location.Name);
         
@@ -281,6 +280,11 @@ public class ModEntry : Mod
                 locationAssets.SmallImageKey = Game1.currentSeason;
                 locationAssets.SmallImageText = GetCurrentSeasonName();
             }
+        }
+        
+        if (logImageKey)
+        {
+            Monitor.Log($"Small image key: {locationAssets.SmallImageKey ?? "None"}", LogLevel.Info);
         }
         
         UpdateDiscordPresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
