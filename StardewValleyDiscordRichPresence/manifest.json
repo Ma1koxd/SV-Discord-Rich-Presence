@@ -1,7 +1,7 @@
 {
   "Name": "Stardew Valley Discord Rich Presence",
   "Author": "Ma1koxd",
-  "Version": "0.1.0",
+  "Version": "0.2.0",
   "Description": "Displays your current location, season, weather and in-game time on Discord using Rich Presence.",
   "UniqueID": "Ma1koxd.StardewValleyDiscordRichPresence",
   "EntryDll": "StardewValleyDiscordRichPresence.dll",
