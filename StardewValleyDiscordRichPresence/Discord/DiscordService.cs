@@ -4,7 +4,7 @@ using StardewModdingAPI;
 
 namespace StardewValleyDiscordRichPresence.Discord;
 
-internal class DiscordService
+internal class DiscordService : IDisposable
 {
     private readonly DiscordRpcClient client;
     private readonly IMonitor monitor;
@@ -42,5 +42,12 @@ internal class DiscordService
         };
         
         client.SetPresence(presence);
+    }
+
+    // Отписываемся от событий и освобождаем ресурсы клиента Discord.
+    public void Dispose()
+    {
+        client.OnReady -= OnDiscordReady;
+        client.Dispose();
     }
 }

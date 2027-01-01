@@ -280,4 +280,15 @@ public class ModEntry : Mod
         discordService?.UpdatePresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
         return locationInfo.Status;
     }
+
+    // Освобождаем ресурсы Discord при завершении работы мода
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            discordService?.Dispose();
+        }
+        
+        base.Dispose(disposing);
+    }
 }
