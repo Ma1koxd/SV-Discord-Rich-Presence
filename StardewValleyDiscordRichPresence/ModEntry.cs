@@ -69,8 +69,7 @@ public class ModEntry : Mod
     {
         discordService?.UpdatePresence(
             "В главном меню", 
-            "Выбирает сохранение", 
-            CreateAssets("mainmenu", "Главное меню")
+            "Выбирает сохранение", DiscordAssetsFactory.Create("mainmenu", "Главное меню")
             );
     }
     
@@ -243,20 +242,31 @@ public class ModEntry : Mod
     {
         LocationInfo locationInfo = LocationStatusProvider.GetLocationInfo(location.Name);
         
-        Assets locationAssets = CreateAssets(locationInfo.ImageKey, location.DisplayName);
-        
-        if (config.ShowSmallImage)
+        Assets locationAssets;
+
+        if (config.TextMode == TextMode.Season && config.ShowSmallImage)
         {
-            if (config.TextMode == TextMode.Season)
-            {
-                locationAssets.SmallImageKey = GetWeatherImageKey(location);
-                locationAssets.SmallImageText = GetCurrentWeatherName();
-            }
-            else if (config.TextMode == TextMode.Weather)
-            {
-                locationAssets.SmallImageKey = Game1.currentSeason;
-                locationAssets.SmallImageText = GetCurrentSeasonName();
-            }
+            locationAssets = DiscordAssetsFactory.Create(
+                locationInfo.ImageKey,
+                location.DisplayName,
+                GetWeatherImageKey(location),
+                GetCurrentWeatherName()
+            );
+        }
+        else if (config.TextMode == TextMode.Weather && config.ShowSmallImage)
+        {
+            locationAssets = DiscordAssetsFactory.Create(
+                locationInfo.ImageKey, 
+                location.DisplayName, 
+                Game1.currentSeason, 
+                GetCurrentSeasonName()
+            );
+        }
+        else
+        {
+            locationAssets = DiscordAssetsFactory.Create(
+                locationInfo.ImageKey,
+                location.DisplayName);
         }
         
         if (logImageKey)
@@ -266,17 +276,5 @@ public class ModEntry : Mod
         
         discordService?.UpdatePresence(locationInfo.Status, GetGameDateTime(config.TextMode), locationAssets);
         return locationInfo.Status;
-    }
-    
-    // Создаём объект с изображением и подсказкой для Discord
-    private static Assets CreateAssets(string imageKey, string imageText)
-    {
-        Assets assets = new()
-        {
-            LargeImageKey = imageKey,
-            LargeImageText = imageText
-        };
-        
-        return assets;
     }
 }
