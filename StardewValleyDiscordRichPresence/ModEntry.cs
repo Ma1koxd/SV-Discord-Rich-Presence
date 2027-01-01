@@ -26,11 +26,9 @@ public class ModEntry : Mod
         
         discordService = new(ApplicationId, Monitor); 
         
-        Monitor.Log($"Discord Application ID: {ApplicationId}", LogLevel.Info);
-        
         LogModInfo(config.ShowDetails);
         
-        // Функции, связанные со SMAPI
+        // Подписываемся на события SMAPI.
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
@@ -39,23 +37,11 @@ public class ModEntry : Mod
         helper.Events.GameLoop.DayStarted += OnDayStarted;
         helper.Events.Content.LocaleChanged += OnLocaleChanged;
         
-        // Функции, связанные с Discord
+        // Инициализируем подключение к Discord.
         discordService.Initialize();
     }
-    
-    // Получаем всю информацию об игроке в сохранении
-    private void LogPlayerInfo()
-    {
-        string playerName = Game1.player.Name;
-        GameLocation location = Game1.currentLocation;
-        int playerMoney = Game1.player.Money;
-        
-        Monitor.Log($"Player Name: {playerName}\n" +
-                    $"Current Location: {location.DisplayName}\n" +
-                    $"Player's money: {playerMoney}", LogLevel.Info);
-    }
 
-    // Получаем всю информацию о погоде
+    // Выводим текущую погоду и прогноз на завтра.
     private void LogWeather(GameLocation location)
     {
         LocationWeather weather = location.GetWeather();
@@ -69,7 +55,7 @@ public class ModEntry : Mod
                     $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
     }
     
-    // Получаем локализованное название погоды
+    // Получаем локализованное название погоды.
     private string GetWeatherName(string weatherId)
     {
         return Helper.Translation.Get(WeatherStatusProvider.GetWeatherKey(weatherId));
@@ -89,7 +75,7 @@ public class ModEntry : Mod
             );
     }
     
-    // Выводим все данные о моде в консоль.
+    // Выводим информацию о моде с учётом настроек логирования.
     private void LogModInfo(bool showDetails)
     {
         // Получаем данные из манифеста, чтобы не дублировать их в коде.
@@ -110,13 +96,13 @@ public class ModEntry : Mod
         }
     }
 
-    // Формируем строку со всей общей информацией
+    // Формируем краткую информацию о моде.
     private static string GetModSummary(string name, string version, string author)
     {
         return $"{name} v{version} by {author}";
     }
     
-    // Функция, с помощью которой мы объявляем о смене языка игры
+    // Обновляем статус главного меню при смене языка игры.
     private void OnLocaleChanged(object? sender, LocaleChangedEventArgs e)
     {
         Monitor.Log($"Language changed {e.OldLanguage} -> {e.NewLanguage}", LogLevel.Info);
@@ -124,7 +110,7 @@ public class ModEntry : Mod
         UpdateMainMenuPresence();
     }
     
-    // Функция, с помощью который мы объявляем о запуске игры
+    // Устанавливаем статус главного меню после запуска игры.
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
         Monitor.Log("Game launched!", LogLevel.Info);
@@ -132,17 +118,15 @@ public class ModEntry : Mod
         UpdateMainMenuPresence();
     }
     
-    // Функция, с помощью который мы объявляем о загрузке сохранения
+    // Обновляем статус Discord после загрузки сохранения.
     private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
     {
         Monitor.Log("Save loaded!", LogLevel.Info);
         
-        LogPlayerInfo();
-        
         UpdateLocationPresence(Game1.currentLocation, logImageKey: true);
     }
     
-    // Функция, с помощью который мы объявляем об изменении времени в игре
+    // Обновляем статус Discord при изменении игрового времени.
     private void OnTimeChanged(object? sender, TimeChangedEventArgs e)
     {
         UpdateLocationPresence(Game1.currentLocation);
@@ -158,7 +142,7 @@ public class ModEntry : Mod
         Monitor.Log($"Time changed: {GameDateTimeFormatter.FormatGameTime(oldTime)} -> {GameDateTimeFormatter.FormatGameTime(newTime)}", LogLevel.Info);
     }
     
-    // Функция, с помощью который мы объявляем о возвращении в главное меню
+    // Восстанавливаем статус главного меню после выхода из сохранения.
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
         Monitor.Log("Returned to main menu!", LogLevel.Info);
@@ -166,7 +150,7 @@ public class ModEntry : Mod
         UpdateMainMenuPresence();
     }
 
-    // Функция, с помощью которой мы объявляем о смене локации
+    // Обновляем статус при смене локации локального игрока.
     private void OnWarped(object? sender, WarpedEventArgs e)
     {
         if (!e.IsLocalPlayer)
@@ -186,19 +170,11 @@ public class ModEntry : Mod
         string playerName = e.Player.Name;
         GameLocation oldLocation = e.OldLocation;
         
-        /*
-        // 1-ый вариант как выводить информацию о локации
-        Monitor.Log($"Player Name: {playerName}\n" +
-                    $"Old location: {oldLocation.Name}\n" +
-                    $"New location: {newLocation.Name}", LogLevel.Info); 
-        */
-        
-        // 2-ой вариант как выводить информацию о локации
         Monitor.Log($"{playerName} moved from {oldLocation.Name} to {newLocation.Name}.", LogLevel.Info);
         Monitor.Log($"Status: {locationStatus}", LogLevel.Info);
     }
     
-    // Функция, с помощью которой мы объявляем о начале нового дня
+    // Выводим игровую дату и погоду в начале нового дня.
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
         Monitor.Log("New Day Started!", LogLevel.Info);
@@ -207,7 +183,7 @@ public class ModEntry : Mod
         LogWeather(Game1.currentLocation);
     }
     
-    // Формируем строку с текущей игровой датой и временем
+    // Формируем строку с текущей игровой датой и временем.
     private string GetGameDateTime(TextMode mode)
     {
         string displayText = mode switch
@@ -231,7 +207,7 @@ public class ModEntry : Mod
             );
     }
     
-    // Получаем название сезона с заглавной буквы
+    // Получаем название сезона с заглавной буквы.
     private static string GetCurrentSeasonName()
     {
         string currentSeason = Game1.CurrentSeasonDisplayName;
@@ -241,7 +217,7 @@ public class ModEntry : Mod
         return currentSeason;
     }
     
-    // Получаем название погоды
+    // Получаем локализованное название текущей погоды.
     private string GetCurrentWeatherName()
     {
         LocationWeather weather = Game1.currentLocation.GetWeather();
@@ -249,19 +225,19 @@ public class ModEntry : Mod
         return GetWeatherName(weather.Weather);
     }
     
-    // Получаем название-ключ для маленькой картинки в Discord
+    // Формируем ключ изображения погоды для Discord.
     private static string GetWeatherImageKey(GameLocation location)
     {
         return location.GetWeather().Weather.ToLowerInvariant();
     }
     
-    // Выводим информацию о времени в сохранении
+    // Выводим текущую игровую дату и время.
     private void LogGameDate()
     {
         Monitor.Log($"Current date: {GetGameDateTime(config.TextMode)}", LogLevel.Info);
     }
     
-    // Обновляем статус Discord и возвращаем описание локации для логирования
+    // Обновляем статус Discord и возвращаем описание локации для логирования.
     private string UpdateLocationPresence(GameLocation location, bool logImageKey = false)
     {
         LocationInfo locationInfo = LocationStatusProvider.GetLocationInfo(location.Name);
@@ -304,7 +280,7 @@ public class ModEntry : Mod
         return locationStatus;
     }
 
-    // Освобождаем ресурсы Discord при завершении работы мода
+    // Освобождаем ресурсы Discord при завершении работы мода.
     protected override void Dispose(bool disposing)
     {
         if (disposing)
