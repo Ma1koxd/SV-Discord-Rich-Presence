@@ -18,5 +18,7 @@
   "weather.snow": "Snow",
   "weather.festival": "Festival",
   "weather.wedding": "Wedding",
-  "weather.unknown": "Unknown weather"
+  "weather.unknown": "Unknown weather",
+  
+  "game.date-time": "{{displayText}}, Day {{day}} | Year {{year}} | {{time}}"
 }

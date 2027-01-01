@@ -1,4 +1,6 @@
-﻿namespace StardewValleyDiscordRichPresence.Formatters;
+﻿using StardewModdingAPI;
+
+namespace StardewValleyDiscordRichPresence.Formatters;
 
 internal static class GameDateTimeFormatter
 {
@@ -12,9 +14,19 @@ internal static class GameDateTimeFormatter
     }
     
     // Форматируем дату и время с учётом выбранного текста статуса
-    internal static string FormatGameDateTime(string displayText, int dayOfMonth, int year, int timeOfDay)
+    internal static string FormatGameDateTime(ITranslationHelper translation, 
+        string displayText, 
+        int dayOfMonth, 
+        int year, 
+        int timeOfDay
+        )
     {
-        return $"{displayText}, {dayOfMonth} число " +
-               $"| Год {year} | {FormatGameTime(timeOfDay)}";
+        return translation.Get("game.date-time", new
+        {
+            displayText = displayText,
+            day = dayOfMonth,
+            year = year,
+            time = FormatGameTime(timeOfDay)
+        });
     }
 }

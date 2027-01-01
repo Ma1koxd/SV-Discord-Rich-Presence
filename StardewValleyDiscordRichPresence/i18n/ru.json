@@ -18,5 +18,7 @@
   "weather.snow": "Снег",
   "weather.festival": "Фестиваль",
   "weather.wedding": "Свадьба",
-  "weather.unknown": "Неизвестная погода"
+  "weather.unknown": "Неизвестная погода",
+
+  "game.date-time": "{{displayText}}, {{day}} число | Год {{year}} | {{time}}"
 }

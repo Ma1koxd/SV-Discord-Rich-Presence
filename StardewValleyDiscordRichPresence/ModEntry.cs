@@ -223,6 +223,7 @@ public class ModEntry : Mod
         int currentTime = Game1.timeOfDay;
 
         return GameDateTimeFormatter.FormatGameDateTime(
+            Helper.Translation,
             displayText, 
             currentDayOfMonth, 
             currentYear, 
