@@ -60,13 +60,19 @@ public class ModEntry : Mod
     {
         LocationWeather weather = location.GetWeather();
         
-        string currentWeather = WeatherStatusProvider.GetWeatherKey(weather.Weather);
-        string tomorrowWeather = WeatherStatusProvider.GetWeatherKey(weather.WeatherForTomorrow);
+        string currentWeather = GetWeatherName(weather.Weather);
+        string tomorrowWeather = GetWeatherName(weather.WeatherForTomorrow);
         
-        Monitor.Log($"Current weather: {Helper.Translation.Get(currentWeather)} ({weather.Weather})\n" +
-                    $"Weather tomorrow: {Helper.Translation.Get(tomorrowWeather)} ({weather.WeatherForTomorrow})\n" +
+        Monitor.Log($"Current weather: {currentWeather} ({weather.Weather})\n" +
+                    $"Weather tomorrow: {tomorrowWeather} ({weather.WeatherForTomorrow})\n" +
                     $"Raining right now?: {weather.IsRaining}\n" +
                     $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
+    }
+    
+    // Получаем локализованное название погоды
+    private string GetWeatherName(string weatherId)
+    {
+        return Helper.Translation.Get(WeatherStatusProvider.GetWeatherKey(weatherId));
     }
     
     // Устанавливаем статус Discord для главного меню.
@@ -238,9 +244,8 @@ public class ModEntry : Mod
     private string GetCurrentWeatherName()
     {
         LocationWeather weather = Game1.currentLocation.GetWeather();
-        string currentWeather = WeatherStatusProvider.GetWeatherKey(weather.Weather);
         
-        return Helper.Translation.Get(currentWeather);
+        return GetWeatherName(weather.Weather);
     }
     
     // Получаем название-ключ для маленькой картинки в Discord
