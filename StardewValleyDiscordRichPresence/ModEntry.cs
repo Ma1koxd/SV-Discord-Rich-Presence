@@ -4,6 +4,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Network;
+using StardewValleyDiscordRichPresence.Formatters;
 
 namespace StardewValleyDiscordRichPresence;
 
@@ -131,7 +132,7 @@ public class ModEntry : Mod
         int oldTime = e.OldTime;
         int newTime = e.NewTime;
         
-        Monitor.Log($"Time changed: {FormatGameTime(oldTime)} -> {FormatGameTime(newTime)}", LogLevel.Info);
+        Monitor.Log($"Time changed: {GameDateTimeFormatter.FormatGameTime(oldTime)} -> {GameDateTimeFormatter.FormatGameTime(newTime)}", LogLevel.Info);
     }
     
     // Функция, с помощью который мы объявляем о возвращении в главное меню
@@ -182,15 +183,6 @@ public class ModEntry : Mod
         LogGameDate();
         LogWeather(Game1.currentLocation);
     }
-
-    // Получаем в отформатированном формате (чч:мм) время игры
-    private static string FormatGameTime(int timeOfDay)
-    {
-        int hours = (timeOfDay / 100) % 24;
-        int minutes = timeOfDay % 100;
-
-        return $"{hours:d2}:{minutes:d2}";
-    }
     
     // Формируем строку с текущей игровой датой и временем
     private static string GetGameDateTime(TextMode mode)
@@ -207,8 +199,12 @@ public class ModEntry : Mod
 
         int currentTime = Game1.timeOfDay;
 
-        return $"{displayText}, {currentDayOfMonth} число " +
-               $"| Год {currentYear} | {FormatGameTime(currentTime)}";
+        return GameDateTimeFormatter.FormatGameDateTime(
+            displayText, 
+            currentDayOfMonth, 
+            currentYear, 
+            currentTime
+            );
     }
     
     // Получаем название сезона с заглавной буквы
