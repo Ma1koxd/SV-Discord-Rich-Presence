@@ -52,7 +52,7 @@ public class ModEntry : Mod
         Monitor.Log($"Current weather: {currentWeather} ({weather.Weather})\n" +
                     $"Weather tomorrow: {tomorrowWeather} ({weather.WeatherForTomorrow})\n" +
                     $"Raining right now?: {weather.IsRaining}\n" +
-                    $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Info);
+                    $"Green rain right now?: {weather.IsGreenRain}", LogLevel.Trace);
     }
     
     // Получаем локализованное название погоды.
@@ -105,7 +105,7 @@ public class ModEntry : Mod
     // Обновляем статус Discord при смене языка с учётом состояния игры.
     private void OnLocaleChanged(object? sender, LocaleChangedEventArgs e)
     {
-        Monitor.Log($"Language changed {e.OldLanguage} -> {e.NewLanguage}", LogLevel.Info);
+        Monitor.Log($"Language changed {e.OldLanguage} -> {e.NewLanguage}", LogLevel.Trace);
 
         if (Context.IsWorldReady)
         {
@@ -120,7 +120,7 @@ public class ModEntry : Mod
     // Устанавливаем статус главного меню после запуска игры.
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
-        Monitor.Log("Game launched!", LogLevel.Info);
+        Monitor.Log("Game launched!", LogLevel.Trace);
 
         UpdateMainMenuPresence();
     }
@@ -128,7 +128,7 @@ public class ModEntry : Mod
     // Обновляем статус Discord после загрузки сохранения.
     private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
     {
-        Monitor.Log("Save loaded!", LogLevel.Info);
+        Monitor.Log("Save loaded!", LogLevel.Trace);
         
         UpdateLocationPresence(Game1.currentLocation, logImageKey: true);
     }
@@ -152,7 +152,7 @@ public class ModEntry : Mod
     // Восстанавливаем статус главного меню после выхода из сохранения.
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
-        Monitor.Log("Returned to main menu!", LogLevel.Info);
+        Monitor.Log("Returned to main menu!", LogLevel.Trace);
 
         UpdateMainMenuPresence();
     }
@@ -184,7 +184,7 @@ public class ModEntry : Mod
     // Выводим игровую дату и погоду в начале нового дня.
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
-        Monitor.Log("New Day Started!", LogLevel.Info);
+        Monitor.Log("New Day Started!", LogLevel.Trace);
         
         LogGameDate();
         LogWeather(Game1.currentLocation);
@@ -241,7 +241,7 @@ public class ModEntry : Mod
     // Выводим текущую игровую дату и время.
     private void LogGameDate()
     {
-        Monitor.Log($"Current date: {GetGameDateTime(config.TextMode)}", LogLevel.Info);
+        Monitor.Log($"Current date: {GetGameDateTime(config.TextMode)}", LogLevel.Trace);
     }
     
     // Обновляем статус Discord и возвращаем описание локации для логирования.
@@ -280,7 +280,7 @@ public class ModEntry : Mod
         
         if (logImageKey)
         {
-            Monitor.Log($"Small image key: {locationAssets.SmallImageKey ?? "None"}", LogLevel.Info);
+            Monitor.Log($"Small image key: {locationAssets.SmallImageKey ?? "None"}", LogLevel.Trace);
         }
         
         discordService?.UpdatePresence(locationStatus, GetGameDateTime(config.TextMode), locationAssets);
