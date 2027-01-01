@@ -1,4 +1,6 @@
-﻿namespace StardewValleyDiscordRichPresence;
+﻿using StardewValleyDiscordRichPresence.Models;
+
+namespace StardewValleyDiscordRichPresence.Providers;
 
 // Выносим формирование статусов локаций в отдельный класс,
 // чтобы упростить их добавление и дальнейшую поддержку.

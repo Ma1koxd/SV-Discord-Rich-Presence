@@ -3,8 +3,11 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Network;
+using StardewValleyDiscordRichPresence.Config;
 using StardewValleyDiscordRichPresence.Discord;
 using StardewValleyDiscordRichPresence.Formatters;
+using StardewValleyDiscordRichPresence.Models;
+using StardewValleyDiscordRichPresence.Providers;
 
 namespace StardewValleyDiscordRichPresence;
 

@@ -1,4 +1,4 @@
-﻿namespace StardewValleyDiscordRichPresence;
+﻿namespace StardewValleyDiscordRichPresence.Models;
 
 // Инициализируем описание активности и ключ изображения локации.
 internal class LocationInfo

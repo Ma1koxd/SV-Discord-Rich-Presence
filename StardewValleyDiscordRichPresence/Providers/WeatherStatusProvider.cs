@@ -1,6 +1,6 @@
 ﻿using StardewValley;
 
-namespace StardewValleyDiscordRichPresence;
+namespace StardewValleyDiscordRichPresence.Providers;
 
 internal static class WeatherStatusProvider
 {

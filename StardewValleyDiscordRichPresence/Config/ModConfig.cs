@@ -1,4 +1,4 @@
-﻿namespace StardewValleyDiscordRichPresence;
+﻿namespace StardewValleyDiscordRichPresence.Config;
 
 internal class ModConfig
 {
