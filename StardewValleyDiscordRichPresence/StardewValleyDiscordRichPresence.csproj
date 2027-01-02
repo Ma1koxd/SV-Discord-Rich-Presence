@@ -12,4 +12,9 @@
         <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
         <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
     </ItemGroup>
+
+    <ItemGroup>
+        <None Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
 </Project>
